@@ -1,0 +1,54 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Prepare dataset (edit --source)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.prepare_data",
+            "args": ["--source", "raw_data"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Train",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.train",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Evaluate (test set)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.evaluate",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Predict image (prompts for path)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.predict",
+            "args": ["--image", "${input:imagePath}", "--save"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Webcam",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.webcam",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "imagePath",
+            "type": "promptString",
+            "description": "Path to the image to classify"
+        }
+    ]
+}

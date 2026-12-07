@@ -1,0 +1,43 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Secrets / local config ---
+.env
+
+# --- Dataset images (large + licences vary): keep the empty folders, ignore the files ---
+data/**/*
+!data/**/
+!data/**/.gitkeep
+raw_data/
+dataset_raw/
+*.zip
+
+# --- Trained model weights (re-create with: python -m src.train) ---
+models/*
+!models/.gitkeep
+*.keras
+*.h5
+*.weights.h5
+
+# --- Generated outputs (reports, plots, annotated media) ---
+outputs/*
+!outputs/.gitkeep
+
+# --- Editors / OS ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
